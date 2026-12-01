@@ -3603,6 +3603,26 @@
         "parallel": true,
         "track": "check-every-triple-in-the-two-period-lift",
         "route_source": "check-every-triple-in-the-two-period-lift"
+      },
+      {
+        "id": "L-no-three-in-line-extremal-cut-equivalence",
+        "statement": "let valid := (fun (n : ℕ) (S : Finset (ℕ × ℕ)) => (∀ z ∈ S, z.1 < n ∧ z.2 < n) ∧ (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → ((b.1 : ℤ) - (a.1 : ℤ)) * ((c.2 : ℤ) - (a.2 : ℤ)) ≠ ((b.2 : ℤ) - (a.2 : ℤ)) * ((c.1 : ℤ) - (a.1 : ℤ)))); ((∀ x1 : ℕ, ∃ x2 : ℕ, x1 < x2 ∧ ∃ S : Finset (ℕ × ℕ), (∀ z ∈ S, z.1 < x2 ∧ z.2 < x2) ∧ (2 : ℝ) * (x2 : ℝ) + (↑{t ∈ (S ×ˢ S) ×ˢ S | (t.1.1.1 < t.1.2.1 ∨ t.1.1.1 = t.1.2.1 ∧ t.1.1.2 < t.1.2.2) ∧ (t.1.2.1 < t.2.1 ∨ t.1.2.1 = t.2.1 ∧ t.1.2.2 < t.2.2) ∧ ((↑t.1.2.1 : ℤ) - (↑t.1.1.1 : ℤ)) * ((↑t.2.2 : ℤ) - (↑t.1.1.2 : ℤ)) = ((↑t.1.2.2 : ℤ) - (↑t.1.1.2 : ℤ)) * ((↑t.2.1 : ℤ) - (↑t.1.1.1 : ℤ))}.card : ℝ) ≤ (↑S.card : ℝ)) ↔ (∀ B : ℕ, ∃ n : ℕ, B < n ∧ ∃ S : Finset (ℕ × ℕ), valid n S ∧ S.card = 2 * n))",
+        "plain_statement": {
+          "zh": "「2 倍边长加上共线三元组数不超过点数」与「存在任意大的 n，使 n×n 网格能放下 2n 个无三点共线的点」等价。",
+          "en": "The triple-corrected inequality 2n + T ≤ |S| is equivalent to attaining 2n points with no three collinear on an unbounded set of side lengths."
+        },
+        "brief": {
+          "zh": "按列分组：同列任意三点必共线且字典序递增，故 T ≥ Σ C(k_r,3)。k − C(k,3) 的最大值为 2，仅 k=2,3 取到，与题设夹逼得每列 2 或 3 点且无跨列共线；每列删去多余点即得 2n 点无三线共点集。反向取这样的点集则 T=0，不等式退化为等式。",
+          "en": "Group by columns: three points in one column are collinear and lexicographically increasing, hence T ≥ Σ C(k_r,3). Since k − C(k,3) peaks at 2, attained only at k = 2,3, squeezing against the hypothesis forces 2 or 3 points per column and no cross-column collinearity; deleting surplus points yields 2n points with no three collinear. Conversely such a set has T = 0 and the inequality is an identity."
+        },
+        "program": "foundation",
+        "imports": [],
+        "parallel": true,
+        "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/6733",
+        "module": "Conjectures.NoThreeInLine.ExtremalCutEquivalence",
+        "file": "lean/Conjectures/NoThreeInLine/ExtremalCutEquivalence.lean",
+        "track": "prove-a-uniform-net-gain",
+        "route_source": "prove-a-uniform-net-gain"
       }
     ],
     "roadmap": [
@@ -3743,6 +3763,12 @@
             "id": "L-no-three-in-line-density-gain",
             "zh": "突破 3/2 密度",
             "en": "Beat density 3/2"
+          },
+          {
+            "id": "L-no-three-in-line-extremal-cut-equivalence",
+            "zh": "「2 倍边长加上共线三元组数不超过点数」与「存在任意大的 n，使 n×n 网格能放下 2n 个无三点共线的点」等价。",
+            "en": "The triple-corrected inequality 2n + T ≤ |S| is equivalent to attaining 2n points with no three collinear on an unbounded set of side lengths.",
+            "route_source": "prove-a-uniform-net-gain"
           }
         ],
         "route_id": "prove-a-uniform-net-gain"
@@ -6249,8 +6275,8 @@
         "parallel": true,
         "imports": [],
         "depends_on": [],
-        "module": "Conjectures.TwinPrimes.RatiosConditionalEndpoint",
         "file": "lean/Conjectures/TwinPrimes/RatiosConditionalEndpoint.lean",
+        "module": "Conjectures.TwinPrimes.RatiosConditionalEndpoint",
         "route_source": "06-theta-for-shift"
       },
       {
