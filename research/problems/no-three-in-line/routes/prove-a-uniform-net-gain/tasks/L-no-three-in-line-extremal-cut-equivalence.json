@@ -6,11 +6,14 @@
     "en": "The triple-corrected inequality 2n + T ≤ |S| is equivalent to attaining 2n points with no three collinear on an unbounded set of side lengths."
   },
   "brief": {
-    "zh": "按列分组：同列任意三点必共线且字典序递增，故 T ≥ Σ C(k_r,3)。k − C(k,3) 的最大值为 2，仅 k=2,3 取到，与题设夹逼得每列 2 或 3 点且无跨列共线；每列删去多余点即得 2n 点无三线共点集。反向取这样的点集则 T=0，不等式退化为等式。",
-    "en": "Group by columns: three points in one column are collinear and lexicographically increasing, hence T ≥ Σ C(k_r,3). Since k − C(k,3) peaks at 2, attained only at k = 2,3, squeezing against the hypothesis forces 2 or 3 points per column and no cross-column collinearity; deleting surplus points yields 2n points with no three collinear. Conversely such a set has T = 0 and the inequality is an identity."
+    "zh": "本条是 L-no-three-in-line-collinear-deletion 的推论。删除引理给出：cut L-no-three-in-line-cut-f1691f82f65b7aafb6a76d53 的前提 2·x2 + T ≤ |S| 蕴含 S' = S \\ D 满足 |S'| ≥ 2·x2 且无共线三元组，删至 2·x2 点即得右侧的极值构型；反向取 2n 点无三线共点的格点集，则 T = 0，不等式成为等式。原先按列分组、用 k − C(k,3) 峰值 2 的初等论证保留在 research/notes/ntil-cut-f1691f82-audit-2026-12-01.md，作为该引理的一个特化。注意：等价于极值猜想不等同于反驳该前提。",
+    "en": "This is a corollary of L-no-three-in-line-collinear-deletion. The deletion lemma shows that the premise 2·x2 + T ≤ |S| of cut L-no-three-in-line-cut-f1691f82f65b7aafb6a76d53 yields S' = S \\ D with |S'| ≥ 2·x2 and no collinear triple, and trimming to 2·x2 points gives the extremal configuration on the right; conversely, a 2n-point collinear-free grid set has T = 0 and the inequality is an identity. The earlier column-by-column argument via the peak 2 of k − C(k,3) is kept in research/notes/ntil-cut-f1691f82-audit-2026-12-01.md as a specialization of the lemma. Note that equivalence with the extremal conjecture is not a refutation of the premise."
   },
   "program": "foundation",
   "imports": [],
   "parallel": true,
-  "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/6733"
+  "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/6733",
+  "depends_on": [
+    "L-no-three-in-line-collinear-deletion"
+  ]
 }
